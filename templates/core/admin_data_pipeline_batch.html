@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Pipeline run details · MediCare{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><span class="eyebrow">ETL RUN DETAILS</span><h1>{{ batch.file_name }}</h1><p class="muted">Uploaded by {{ batch.uploaded_by.get_full_name|default:batch.uploaded_by.username }} · {{ batch.created_at|date:'d M Y, H:i' }}</p></div>
+    <a class="btn" href="{% url 'admin_data_pipeline' %}">← Back to pipeline</a>
+  </div>
+  <div class="cards">
+    <div class="stat"><span>Total rows</span><b>{{ batch.total_rows }}</b></div>
+    <div class="stat"><span>Loaded</span><b>{{ batch.loaded_rows }}</b></div>
+    <div class="stat"><span>Duplicates</span><b>{{ batch.duplicate_rows }}</b></div>
+    <div class="stat alert-stat"><span>Invalid</span><b>{{ batch.invalid_rows }}</b></div>
+  </div>
+  <section class="panel">
+    <div class="panel-head"><h3>Pipeline status</h3><span class="status {% if batch.status == 'completed' %}completed{% elif batch.status == 'failed' %}rejected{% else %}requested{% endif %}">{{ batch.get_status_display }}</span></div>
+    <p class="muted">{{ batch.loaded_rows }} rows loaded into the analytics table. Operational patient and appointment records were not changed.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h3>Validation errors</h3></div>
+    {% for error in batch.error_report %}<div class="row"><div><b>CSV row {{ error.row }}</b><small>{{ error.reason }}</small></div></div>{% empty %}<p class="empty">No validation errors recorded.</p>{% endfor %}
+  </section>
+  <section class="panel table-panel">
+    <div class="panel-head"><h3>Loaded records from this batch</h3></div>
+    <table><thead><tr><th>CSV row</th><th>Patient label</th><th>Doctor</th><th>Date</th><th>Status</th><th>Fee</th></tr></thead><tbody>
+    {% for record in records %}<tr><td>{{ record.source_row }}</td><td>{{ record.patient_name }}</td><td>{{ record.doctor_name }}</td><td>{{ record.appointment_date }}</td><td>{{ record.status|title }}</td><td>₹{{ record.fee|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">No records were loaded for this run.</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+</div>
+{% endblock %}

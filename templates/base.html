@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}CareSync Hospital{% endblock %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body>
+{% if request.user.is_authenticated %}
+<aside class="sidebar"><a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">CS</span><div><b>CareSync</b><small>HOSPITAL SYSTEM</small></div></a><nav>
+<a href="{% url 'dashboard' %}">Dashboard</a>
+{% if request.user.role == 'patient' %}<a href="{% url 'appointment_create' %}">Find doctors</a><a href="{% url 'patient_appointments' %}">Appointments</a><a href="{% url 'patient_prescriptions' %}">Prescriptions</a><a href="{% url 'patient_history' %}">Medical history</a><a href="{% url 'patient_profile' %}">My profile</a>{% endif %}
+{% if request.user.role == 'doctor' %}<a href="{% url 'doctor_dashboard' %}">Attendance</a><a href="{% url 'doctor_appointments' %}">Appointments</a><a href="{% url 'doctor_profile' %}">My profile</a>{% endif %}
+{% if request.user.role == 'admin' or request.user.is_superuser %}<a href="{% url 'admin_patients' %}">Patients</a><a href="{% url 'admin_doctors' %}">Doctors</a><a href="{% url 'admin_appointments' %}">Appointments</a><a href="{% url 'admin_prescriptions' %}">Prescriptions</a><a href="{% url 'admin_data_pipeline' %}">Data Pipeline</a>{% endif %}
+</nav><div class="sidebar-bottom"><a href="{% url 'logout' %}">Sign out</a></div></aside>
+{% else %}
+<header class="public-nav"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">CS</span><div><b>CareSync</b><small>HOSPITAL SYSTEM</small></div></a><button class="nav-toggle" aria-label="Toggle navigation">☰</button><nav><a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About</a><a href="{% url 'contact' %}">Contact</a><a class="btn primary small" href="{% url 'login' %}">Login</a></nav></header>
+{% endif %}
+<main class="main{% if not request.user.is_authenticated %} public-main{% endif %}">{% if request.user.is_authenticated %}<header class="topbar"><div><span class="muted">CareSync</span> <span class="sep">/</span> {{ request.user.get_role_display }}</div><div class="user-chip"><span class="avatar">{{ request.user.first_name|default:request.user.username|first|upper }}</span><span>{{ request.user.get_full_name|default:request.user.username }}</span></div></header>{% endif %}{% if messages %}<div class="flash-wrap">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main><script src="{% static 'js/app.js' %}"></script></body></html>

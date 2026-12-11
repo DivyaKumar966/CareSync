@@ -1,0 +1,28 @@
+
+# Python virtual environments
+venv/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases
+db.sqlite3
+*.sqlite3
+
+# Django generated files
+staticfiles/
+media/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

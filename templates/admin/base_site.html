@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/medicare-admin.css' %}">{% endblock %}
+{% block branding %}<div class="medicare-brand"><span class="medicare-mark">CS</span>
+    <div>
+        <div class="medicare-title">CareSync</div>
+        <div class="medicare-subtitle">HOSPITAL ADMINISTRATION</div>
+    </div>
+</div>{% endblock %}

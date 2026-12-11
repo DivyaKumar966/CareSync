@@ -1,0 +1,103 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">
+{{ block.super }}
+{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+
+{% block bodyclass %}
+{{ block.super }} dashboard
+{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+
+{% block content_title %}
+<section class="admin-dashboard-heading">
+    <p class="admin-eyebrow">CareSync administration</p>
+    <h1>Hospital Management Center</h1>
+    <p>Manage your hospital operations and clinical data.</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<aside id="content-related" aria-label="{% translate 'Recent actions' %}">
+    
+    <section class="module" id="recent-actions-module">
+
+        <div class="recent-actions-heading">
+            <p class="admin-eyebrow">Activity</p>
+            <h2>{% translate 'Recent actions' %}</h2>
+        </div>
+
+        {% get_admin_log 10 as admin_log for_user user %}
+
+        {% if not admin_log %}
+
+            <p class="empty-actions">
+                {% translate 'No recent activity yet.' %}
+            </p>
+
+        {% else %}
+
+            <ul class="actionlist">
+
+                {% for entry in admin_log %}
+
+                    <li class="{% if entry.is_addition %}addlink{% elif entry.is_change %}changelink{% else %}deletelink{% endif %}">
+
+                        <span class="action-indicator" aria-hidden="true"></span>
+
+                        <div>
+
+                            {% if entry.is_deletion or not entry.get_admin_url %}
+
+                                <span class="action-object">
+                                    {{ entry.object_repr }}
+                                </span>
+
+                            {% else %}
+
+                                <a class="action-object" href="{{ entry.get_admin_url }}">
+                                    {{ entry.object_repr }}
+                                </a>
+
+                            {% endif %}
+
+                            <span class="action-type">
+
+                                {% if entry.content_type %}
+
+                                    {{ entry.content_type.name|capfirst }}
+
+                                {% else %}
+
+                                    {% translate 'Unknown content' %}
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% endif %}
+
+    </section>
+
+</aside>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="public-hero">
+  <div class="hero-copy">
+    <span class="eyebrow">COMPASSIONATE CARE, CONNECTED</span>
+    <h1>Healthcare that feels <em>human.</em></h1>
+    <p>Manage appointments, consultations, prescriptions and medical records through one secure, thoughtfully designed hospital experience.</p>
+    <div class="hero-actions"><a class="btn primary" href="{% url 'register' %}">Create patient account</a><a class="text-link" href="#services">Explore services &rarr;</a></div>
+  </div>
+  <div class="medical-visual" aria-label="Healthcare illustration"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-card vitals"><span>Heart rate</span><b>72 <small>bpm</small></b><i></i></div><div class="visual-card calendar"><span>CARE TODAY</span><b>You're in good hands</b><i>&check;</i></div><div class="medical-cross">+</div></div>
+</section>
+<section class="public-section access-section" aria-labelledby="access-heading">
+  <div class="section-heading access-heading"><span class="eyebrow">CHOOSE YOUR ACCESS</span><h2 id="access-heading">The right door to better care.</h2><p>Secure access for every part of your CareSync experience.</p></div>
+  <div class="access-grid">
+    <article class="access-card"><span class="access-icon" aria-hidden="true">&#9881;</span><span class="access-label">ADMIN</span><h3>Admin</h3><p>Hospital administration access</p><a class="btn dark" href="{% url 'login' %}">Admin Login</a></article>
+    <article class="access-card featured"><span class="access-icon" aria-hidden="true">&#9825;</span><span class="access-label">PATIENT</span><h3>Patient</h3><p>Manage appointments and healthcare</p><a class="btn primary" href="{% url 'register' %}">Register as Patient</a></article>
+    <article class="access-card"><span class="access-icon" aria-hidden="true">&#10010;</span><span class="access-label">DOCTOR</span><h3>Doctor</h3><p>Clinical access for hospital doctors</p><a class="btn dark" href="{% url 'login' %}">Doctor Login</a></article>
+  </div>
+</section>
+<section class="public-section intro-section"><span class="eyebrow">ABOUT CARESYNC</span><h2>Care built around your well-being.</h2><p>We bring patients and care teams closer together with simple, secure healthcare coordination.</p></section>
+<section class="public-section" id="services"><div class="section-heading"><span class="eyebrow">OUR SERVICES</span><h2>Everything you need for better care.</h2></div><div class="feature-grid"><article class="feature-card"><i>&#9997;</i><h3>Doctor consultation</h3><p>Connect with qualified doctors and manage your consultation requests in one place.</p></article><article class="feature-card"><i>&#9633;</i><h3>Appointments</h3><p>Find doctors, check availability and request appointments with confidence.</p></article><article class="feature-card"><i>&check;</i><h3>Prescriptions</h3><p>Keep prescriptions accessible and ready whenever you need them.</p></article><article class="feature-card"><i>&#9678;</i><h3>Medical history</h3><p>Maintain a clear, secure view of your important health records.</p></article></div></section>
+<section class="public-section why-section"><div><span class="eyebrow">WHY CHOOSE US</span><h2>Modern care, backed by clinical expertise.</h2></div><div class="check-list"><p>&check; Professional doctors</p><p>&check; Easy appointment management</p><p>&check; Secure medical records</p><p>&check; Patient-first communication</p></div></section>
+<section class="contact-strip"><div><span class="eyebrow">NEED ASSISTANCE?</span><h2>We're here to help you take the next step.</h2></div><a class="btn light-btn" href="{% url 'contact' %}">Contact CareSync</a></section>
+<footer class="public-footer"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">CS</span><div><b>CareSync</b><small>HOSPITAL SYSTEM</small></div></a><span>&copy; {% now 'Y' %} CareSync Hospital. Better care, together.</span></footer>
+{% endblock %}
